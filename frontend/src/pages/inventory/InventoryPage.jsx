@@ -13,6 +13,25 @@ import FilterBar from '../../components/ui/FilterBar';
 
 const fmt = (n) => Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2 });
 
+// ── Expandable text for long descriptions ─────────────────
+
+function ExpandableText({ text, maxLength = 60 }) {
+    const [expanded, setExpanded] = useState(false);
+    if (!text || text.length <= maxLength) return <span className="text-xs text-gray-500">{text || '—'}</span>;
+    return (
+        <span>
+            {expanded ? <span className="text-xs text-gray-500">{text}</span> : <span className="text-xs text-gray-500">{text.slice(0, maxLength)}...</span>}
+            <button
+                type="button"
+                onClick={() => setExpanded(e => !e)}
+                className="ml-1 text-blue-500 hover:text-blue-700 font-semibold text-xs"
+            >
+                {expanded ? 'See less' : 'See more'}
+            </button>
+        </span>
+    );
+}
+
 // ── Material Image ────────────────────────────────────────
 
 function MatImage({ url, name }) {
@@ -67,7 +86,14 @@ function StockCard({ inv, canEdit, onAction }) {
                 {inv.material_sku && (
                     <p className="text-xs text-gray-400 font-mono mb-1">{inv.material_sku}</p>
                 )}
-                <p className="text-xs text-gray-500 mb-3">{inv.category_name}</p>
+                <p className="text-xs text-gray-500 mb-2">{inv.category_name}</p>
+
+                {/* Description */}
+                {inv.material_description && (
+                    <div className="mb-3">
+                        <ExpandableText text={inv.material_description} maxLength={60} />
+                    </div>
+                )}
 
                 {/* Big stock number */}
                 <div className="text-center py-2 mb-3 bg-gray-50 rounded-lg">

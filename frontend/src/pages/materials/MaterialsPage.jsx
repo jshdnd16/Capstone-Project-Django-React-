@@ -44,6 +44,7 @@ function MaterialImage({ url, name, size = 'md' }) {
 // ── Material Card Component ───────────────────────────────
 
 function MaterialCard({ material, canEdit, onEdit, onDelete, showPrices }) {
+    const [descExpanded, setDescExpanded] = useState(false);
     const stockColor = {
         out_of_stock: 'border-red-300',
         low_stock: 'border-yellow-300',
@@ -78,13 +79,31 @@ function MaterialCard({ material, canEdit, onEdit, onDelete, showPrices }) {
             {/* Content */}
             <div className="p-4 flex flex-col flex-1">
                 <div className="flex-1">
-                    <h3 className="font-bold text-gray-800 text-sm leading-tight mb-1" title={material.name}>
+                    <h3 className="font-bold text-gray-800 text-sm leading-tight mb-1 line-clamp-2" title={material.name}>
                         {material.name}
                     </h3>
                     {material.sku && (
                         <p className="text-xs text-gray-400 font-mono mb-1">{material.sku}</p>
                     )}
-                    <p className="text-xs text-gray-500 mb-3">{material.category_name}</p>
+                    <p className="text-xs text-gray-500 mb-2">{material.category_name}</p>
+
+                    {/* Description */}
+                    {material.description && (
+                        <div className="mb-3">
+                            <p className={`text-xs text-gray-500 leading-relaxed ${!descExpanded ? 'line-clamp-2' : ''}`}>
+                                {material.description}
+                            </p>
+                            {material.description.length > 80 && (
+                                <button
+                                    type="button"
+                                    onClick={() => setDescExpanded(e => !e)}
+                                    className="text-xs text-blue-500 hover:text-blue-700 font-semibold mt-0.5"
+                                >
+                                    {descExpanded ? 'See less' : 'See more'}
+                                </button>
+                            )}
+                        </div>
+                    )}
 
                     {/* Stock quantity */}
                     <div className="flex items-center gap-2 mb-3 p-2 bg-gray-50 rounded-lg">
@@ -185,13 +204,13 @@ function ImageUpload({ value, onChange, currentUrl }) {
             >
                 {preview ? (
                     <div className="relative">
-                        <img src={preview} alt="Preview" className="w-full h-40 object-cover" />
+                        <img src={preview} alt="Preview" className="w-full h-56 object-cover" />
                         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <span className="text-white text-sm font-semibold">Change Image</span>
                         </div>
                     </div>
                 ) : (
-                    <div className="h-32 flex flex-col items-center justify-center gap-2 text-gray-400 group-hover:text-mitra-gold transition-colors">
+                    <div className="h-44 flex flex-col items-center justify-center gap-2 text-gray-400 group-hover:text-mitra-gold transition-colors">
                         <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                             <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
@@ -257,7 +276,10 @@ function MaterialForm({ material, categories, suppliers, onClose, onSuccess }) {
             const fd = new FormData();
             Object.entries(form).forEach(([k, v]) => {
                 if (k === 'initial_stock' && isEdit) return; // skip on edit
-                if (v !== null && v !== undefined && v !== '') {
+                // Always include description (even if empty) so it can be cleared
+                if (k === 'description') {
+                    fd.append(k, v || '');
+                } else if (v !== null && v !== undefined && v !== '') {
                     fd.append(k, k === 'initial_stock' ? Number(v) || 0 : v);
                 }
             });
@@ -405,7 +427,7 @@ function MaterialForm({ material, categories, suppliers, onClose, onSuccess }) {
                                 className="form-input"
                                 value={form.initial_stock}
                                 onChange={e => set('initial_stock', e.target.value)}
-                                placeholder="0 — leave at 0 to add stock later"
+                                placeholder="Leave at 0 to add stock later"
                             />
                         </div>
                     </div>

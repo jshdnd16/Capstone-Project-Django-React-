@@ -504,7 +504,7 @@ export default function UserManagementPage() {
                         onChange: setStatusFilter,
                         placeholder: 'All Statuses',
                         options: [
-                            { value: 'Active',   label: 'Active' },
+                            { value: 'Active', label: 'Active' },
                             { value: 'Inactive', label: 'Inactive' },
                         ],
                     },

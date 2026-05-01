@@ -9,6 +9,7 @@ class InventorySerializer(serializers.ModelSerializer):
     material_name    = serializers.CharField(source='material.name', read_only=True)
     material_sku     = serializers.CharField(source='material.sku', read_only=True)
     material_unit    = serializers.CharField(source='material.unit', read_only=True)
+    material_description = serializers.CharField(source='material.description', read_only=True)
     category_name    = serializers.CharField(source='material.category.category_name', read_only=True)
     supplier_name    = serializers.CharField(source='material.supplier.company_name', read_only=True)
     reorder_level    = serializers.IntegerField(source='material.reorder_level', read_only=True)
@@ -26,7 +27,7 @@ class InventorySerializer(serializers.ModelSerializer):
         model = Inventory
         fields = [
             'id', 'material', 'material_name', 'material_sku',
-            'material_unit', 'category_name', 'supplier_name',
+            'material_unit', 'material_description', 'category_name', 'supplier_name',
             'quantity', 'warehouse_location',
             'reorder_level', 'selling_price', 'current_cost',
             'is_sales_inventory', 'is_low_stock', 'is_out_of_stock',

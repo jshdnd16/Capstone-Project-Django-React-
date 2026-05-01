@@ -9,19 +9,19 @@ import api from '../../api/axios';
 import FilterBar from '../../components/ui/FilterBar';
 
 const ACTION_COLORS = {
-    LOGIN:                   'bg-green-100 text-green-700',
-    LOGOUT:                  'bg-gray-100 text-gray-600',
-    CREATE_USER:             'bg-blue-100 text-blue-700',
-    CREATE_ORDER:            'bg-indigo-100 text-indigo-700',
-    UPDATE_ORDER:            'bg-purple-100 text-purple-700',
+    LOGIN: 'bg-green-100 text-green-700',
+    LOGOUT: 'bg-gray-100 text-gray-600',
+    CREATE_USER: 'bg-blue-100 text-blue-700',
+    CREATE_ORDER: 'bg-indigo-100 text-indigo-700',
+    UPDATE_ORDER: 'bg-purple-100 text-purple-700',
     CREATE_MATERIAL_REQUEST: 'bg-cyan-100 text-cyan-700',
-    UPDATE_INVENTORY:        'bg-orange-100 text-orange-700',
-    CREATE_PROCUREMENT:      'bg-teal-100 text-teal-700',
-    UPDATE_DELIVERY:         'bg-violet-100 text-violet-700',
-    CREATE_PROJECT:          'bg-sky-100 text-sky-700',
-    APPROVE:                 'bg-emerald-100 text-emerald-700',
-    DELETE:                  'bg-red-100 text-red-700',
-    OTHER:                   'bg-yellow-100 text-yellow-700',
+    UPDATE_INVENTORY: 'bg-orange-100 text-orange-700',
+    CREATE_PROCUREMENT: 'bg-teal-100 text-teal-700',
+    UPDATE_DELIVERY: 'bg-violet-100 text-violet-700',
+    CREATE_PROJECT: 'bg-sky-100 text-sky-700',
+    APPROVE: 'bg-emerald-100 text-emerald-700',
+    DELETE: 'bg-red-100 text-red-700',
+    OTHER: 'bg-yellow-100 text-yellow-700',
 };
 
 export default function AuditLogPage() {

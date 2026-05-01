@@ -1,6 +1,24 @@
 // src/pages/inventory/TransactionHistoryPage.jsx
 
 import { useState } from 'react';
+
+// ── Expandable text for long remarks ──────────────────────
+function ExpandableText({ text, maxLength = 60 }) {
+    const [expanded, setExpanded] = useState(false);
+    if (!text || text.length <= maxLength) return <span>{text || '—'}</span>;
+    return (
+        <span>
+            {expanded ? text : text.slice(0, maxLength) + '...'}
+            <button
+                type="button"
+                onClick={() => setExpanded(e => !e)}
+                className="ml-1 text-blue-500 hover:text-blue-700 font-semibold"
+            >
+                {expanded ? 'See less' : 'See more'}
+            </button>
+        </span>
+    );
+}
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { format } from 'date-fns';
@@ -40,7 +58,7 @@ export default function TransactionHistoryPage() {
 
     return (
         <div className="space-y-5">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                     <h2 className="text-xl font-bold text-gray-800">Transaction History</h2>
                     <p className="text-sm text-gray-500 mt-0.5">
@@ -48,7 +66,7 @@ export default function TransactionHistoryPage() {
                     </p>
                 </div>
                 <Link to="/inventory"
-                    className="flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-sm px-3 py-2 rounded-lg transition-colors">
+                    className="flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-sm px-3 py-2 rounded-lg transition-colors flex-shrink-0">
                     ← Stock Overview
                 </Link>
             </div>
@@ -97,7 +115,7 @@ export default function TransactionHistoryPage() {
                                 <thead>
                                     <tr className="bg-gray-50 border-b border-gray-100">
                                         {['Date & Time', 'Material', 'Type', 'Qty', 'Before', 'After', 'Remarks', 'By'].map(h => (
-                                            <th key={h} className="text-left px-5 py-3.5 font-semibold text-gray-600 text-xs uppercase tracking-wide">{h}</th>
+                                            <th key={h} className={`text-left px-5 py-3.5 font-semibold text-gray-600 text-xs uppercase tracking-wide ${h === 'Qty' ? 'text-center' : ''}`}>{h}</th>
                                         ))}
                                     </tr>
                                 </thead>
@@ -117,7 +135,7 @@ export default function TransactionHistoryPage() {
                                                     {txn.transaction_type}
                                                 </Badge>
                                             </td>
-                                            <td className={`px-5 py-3 font-mono text-sm font-semibold ${txn.transaction_type === 'IN' ? 'text-green-600' :
+                                            <td className={`px-5 py-3 text-center font-mono text-sm font-semibold ${txn.transaction_type === 'IN' ? 'text-green-600' :
                                                 txn.transaction_type === 'OUT' ? 'text-red-600' : 'text-blue-600'
                                                 }`}>
                                                 {txn.transaction_type === 'IN' ? '+' : txn.transaction_type === 'OUT' ? '-' : '±'}
@@ -125,8 +143,8 @@ export default function TransactionHistoryPage() {
                                             </td>
                                             <td className="px-5 py-3 font-mono text-xs text-gray-400">{txn.quantity_before}</td>
                                             <td className="px-5 py-3 font-mono text-xs font-semibold text-gray-700">{txn.quantity_after}</td>
-                                            <td className="px-5 py-3 text-xs text-gray-500 max-w-xs truncate">
-                                                {txn.remarks || '—'}
+                                            <td className="px-5 py-3 text-xs text-gray-500 max-w-sm">
+                                                <ExpandableText text={txn.remarks} maxLength={60} />
                                             </td>
                                             <td className="px-5 py-3 text-xs text-gray-500">
                                                 {txn.user_fullname || '—'}
@@ -161,7 +179,7 @@ export default function TransactionHistoryPage() {
                                             {txn.quantity_before} → {txn.quantity_after}
                                         </span>
                                     </div>
-                                    {txn.remarks && <p className="text-xs text-gray-500 mt-1">{txn.remarks}</p>}
+                                    {txn.remarks && <p className="text-xs text-gray-500 mt-1"><ExpandableText text={txn.remarks} maxLength={80} /></p>}
                                 </div>
                             ))}
                         </div>

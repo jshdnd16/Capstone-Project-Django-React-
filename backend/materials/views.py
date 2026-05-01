@@ -32,13 +32,31 @@ class CategoryListCreateView(generics.ListCreateAPIView):
         return [IsAdminOrWarehouse()]
 
     def perform_create(self, serializer):
-        category = serializer.save()
+        # Pop initial_stock before saving (it's not a model field)
+        initial_stock = serializer.validated_data.pop('initial_stock', 0)
+
+        material = serializer.save()
+
+        # If initial stock was provided, create the inventory entry
+        if initial_stock and initial_stock > 0:
+            from inventory.utils import apply_stock_in
+            apply_stock_in(
+                material=material,
+                quantity=initial_stock,
+                user=self.request.user,
+                reference_type='INITIAL',
+                remarks=f'Initial stock entered when adding material to catalog.'
+            )
+
         log_action(
             user=self.request.user,
             action_type='OTHER',
-            table='materials_category',
-            record_id=category.pk,
-            description=f'Added category: {category.category_name}',
+            table='materials_material',
+            record_id=material.pk,
+            description=(
+                f'Added material: {material.name} (SKU: {material.sku or "N/A"})'
+                + (f' with initial stock: {initial_stock} {material.unit}' if initial_stock else '')
+            ),
             request=self.request
         )
 
@@ -241,7 +259,7 @@ class MaterialListCreateView(generics.ListCreateAPIView):
                 quantity=initial_stock,
                 user=self.request.user,
                 reference_type='INITIAL',
-                remarks='Initial stock entered when adding material to catalog.'
+                remarks=f'Initial stock entered when adding material to catalog.'
             )
 
         log_action(
@@ -298,6 +316,9 @@ class MaterialDetailView(generics.RetrieveUpdateDestroyAPIView):
         )
 
     def perform_update(self, serializer):
+        # Pop initial_stock before saving (it's not a model field)
+        serializer.validated_data.pop('initial_stock', 0)
+
         material = serializer.save()
         log_action(
             user=self.request.user,
