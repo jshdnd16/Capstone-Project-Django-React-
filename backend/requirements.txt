@@ -1,0 +1,13 @@
+django
+djangorestframework
+djangorestframework-simplejwt
+django-cors-headers
+pillow
+python-decouple
+
+# pip install django==5.0.4
+# pip install djangorestframework==3.15.1
+# pip install djangorestframework-simplejwt==5.3.1
+# pip install django-cors-headers==4.3.1
+# pip install pillow==10.3.0
+# pip install python-decouple==3.8
