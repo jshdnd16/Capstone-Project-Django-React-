@@ -29,4 +29,5 @@ urlpatterns = [
     path('notifications/unread-count/', views.unread_notification_count_view, name='unread-count'),
     path('notifications/read-all/', views.mark_all_notifications_read_view, name='read-all'),
     path('notifications/<int:pk>/read/', views.mark_notification_read_view, name='notif-read'),
+    path('users/<int:pk>/delete/', views.delete_user_view, name='user-delete'),
 ]

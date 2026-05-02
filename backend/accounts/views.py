@@ -378,3 +378,52 @@ def unread_notification_count_view(request):
     ).count()
 
     return Response({'unread_count': count})
+
+@api_view(['POST'])
+@permission_classes([IsAdmin])
+def delete_user_view(request, pk):
+    """
+    POST /api/auth/users/{id}/delete/
+    Body: { "admin_password": "..." }
+    
+    Requires Admin to confirm with their own password.
+    Cannot delete yourself.
+    """
+    try:
+        target_user = User.objects.get(pk=pk)
+    except User.DoesNotExist:
+        return Response({'error': 'User not found.'}, status=status.HTTP_404_NOT_FOUND)
+
+    if target_user == request.user:
+        return Response(
+            {'error': 'You cannot delete your own account.'},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    admin_password = request.data.get('admin_password', '')
+    if not admin_password:
+        return Response(
+            {'error': 'Admin password is required to delete a user.'},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    # Verify the admin's own password
+    if not request.user.check_password(admin_password):
+        return Response(
+            {'error': 'Incorrect admin password.'},
+            status=status.HTTP_403_FORBIDDEN
+        )
+
+    name = target_user.fullname
+    username = target_user.username
+    target_user.delete()
+
+    log_action(
+        user=request.user,
+        action_type='DELETE',
+        table='accounts_user',
+        description=f'Admin {request.user.fullname} permanently deleted user: {name} (@{username})',
+        request=request
+    )
+
+    return Response({'message': f'User "{name}" has been permanently deleted.'})

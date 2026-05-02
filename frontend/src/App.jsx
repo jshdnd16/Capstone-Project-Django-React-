@@ -50,7 +50,25 @@ function AppContent() {
 
     return (
         <BrowserRouter>
-            <Toaster position="top-right" toastOptions={{ duration: 3500 }} />
+            <Toaster
+                position="top-center"
+                toastOptions={{
+                    duration: 3500,
+                    style: {
+                        borderRadius: '12px',
+                        fontSize: '14px',
+                        fontWeight: '500',
+                        maxWidth: '420px',
+                        boxShadow: '0 10px 40px rgba(0,0,0,0.15)',
+                    },
+                    success: {
+                        iconTheme: { primary: '#22c55e', secondary: '#fff' },
+                    },
+                    error: {
+                        iconTheme: { primary: '#ef4444', secondary: '#fff' },
+                    },
+                }}
+            />
             <Routes>
                 <Route path="/login" element={<LoginPage />} />
 

@@ -5,6 +5,7 @@
 // - Scrollbar hidden on sidebar nav (scroll still works)
 // - Active route highlighted with gold background
 // - Audit log accessible in Admin section
+// - Profile photo shown in header top-right with proper padding
 
 import { useState, useEffect, useRef } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
@@ -20,16 +21,13 @@ export default function Layout() {
     const navigate = useNavigate();
     const location = useLocation();
 
-    // Mobile sidebar open/close state
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const sidebarRef = useRef(null);
 
-    // Close sidebar when route changes (mobile)
     useEffect(() => {
         setSidebarOpen(false);
     }, [location.pathname]);
 
-    // Close sidebar when clicking outside (mobile)
     useEffect(() => {
         const handleClickOutside = (e) => {
             if (
@@ -44,14 +42,13 @@ export default function Layout() {
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, [sidebarOpen]);
 
-    // Fetch unread notification count
     const { data: notifData } = useQuery({
         queryKey: ['unread-count'],
         queryFn: async () => {
             const res = await api.get('/auth/notifications/unread-count/');
             return res.data;
         },
-        refetchInterval: 60000, // every 60 seconds
+        refetchInterval: 60000,
     });
     const unreadCount = notifData?.unread_count || 0;
 
@@ -60,14 +57,13 @@ export default function Layout() {
             const refresh = localStorage.getItem('refresh_token');
             await api.post('/auth/logout/', { refresh });
         } catch {
-            // Fail silently — clear state regardless
+            // Fail silently
         }
         logout();
         navigate('/login');
         toast.success('Logged out successfully.');
     };
 
-    // Current path for active nav detection
     const path = location.pathname;
 
     return (
@@ -119,14 +115,8 @@ export default function Layout() {
                 </div>
 
                 {/* ── NAVIGATION ────────────────────────── */}
-                {/* 
-                    hide-scrollbar class: hides the scrollbar visually
-                    but keeps scroll functionality intact.
-                    Defined in index.css 
-                */}
                 <nav className="flex-1 overflow-y-auto hide-scrollbar py-3 px-3 space-y-0.5">
 
-                    {/* Dashboard — all roles */}
                     <NavItem
                         to="/dashboard"
                         label="Dashboard"
@@ -153,7 +143,6 @@ export default function Layout() {
                         </>
                     )}
 
-                    {/* Procurement — Warehouse + Admin */}
                     {isRole('Admin', 'Warehouse') && (
                         <NavItem to="/procurement" label="Procurement" icon={<IconCart />} current={path} />
                     )}
@@ -243,13 +232,22 @@ export default function Layout() {
                             )}
                         </Link>
 
-                        {/* User avatar */}
+                        {/* ── User avatar with profile photo + extra padding ── */}
                         <div className="flex items-center gap-2 flex-shrink-0">
-                            <div className="w-8 h-8 rounded-full bg-mitra-gold flex items-center justify-center">
-                                <span className="text-mitra-brown font-bold text-sm">
-                                    {user?.fullname?.charAt(0)?.toUpperCase()}
-                                </span>
-                            </div>
+                            {user?.profile_photo_url ? (
+                                <img
+                                    src={user.profile_photo_url}
+                                    alt={user.fullname}
+                                    className="w-8 h-8 rounded-full object-cover border-2 border-mitra-gold/40"
+                                    onError={e => { e.target.style.display = 'none'; }}
+                                />
+                            ) : (
+                                <div className="w-8 h-8 rounded-full bg-mitra-gold flex items-center justify-center flex-shrink-0">
+                                    <span className="text-mitra-brown font-bold text-sm">
+                                        {user?.fullname?.charAt(0)?.toUpperCase()}
+                                    </span>
+                                </div>
+                            )}
                             <span className="text-sm font-medium text-gray-700 hidden sm:block">
                                 {user?.fullname?.split(' ')[0]}
                             </span>
@@ -282,9 +280,6 @@ function SectionLabel({ children }) {
 }
 
 function NavItem({ to, label, icon, current }) {
-    // Use exact match to prevent parent routes from
-    // staying active when a child route is selected.
-    // e.g. /inventory stays inactive when on /inventory/history
     const isActive = current === to;
 
     return (
@@ -311,7 +306,6 @@ function NavItem({ to, label, icon, current }) {
     );
 }
 
-// Returns a readable page title from the current URL path
 function getPageTitle(path) {
     const titles = {
         '/dashboard': 'Dashboard',
@@ -329,16 +323,14 @@ function getPageTitle(path) {
         '/audit-log': 'Audit Log',
         '/notifications': 'Notifications',
     };
-    // Exact match first
     if (titles[path]) return titles[path];
-    // Partial match for detail pages like /orders/42
     for (const [key, val] of Object.entries(titles)) {
         if (path.startsWith(key + '/')) return val;
     }
     return 'Mitra PWA';
 }
 
-// ── ICONS (inline SVGs keep bundle small, no icon library needed) ──
+// ── ICONS ──────────────────────────────────────────────────
 
 const IconDashboard = () => (
     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} className="w-4 h-4">

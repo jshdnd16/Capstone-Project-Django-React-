@@ -59,7 +59,7 @@ class Inventory(models.Model):
 class InventoryTransaction(models.Model):
     """
     Permanent, append-only record of every stock movement.
-    NEVER delete these — they are the audit trail.
+    Deleted when the parent material is deleted (CASCADE).
     """
     TRANSACTION_TYPE_CHOICES = [
         ('IN', 'Stock In'),
@@ -79,7 +79,7 @@ class InventoryTransaction(models.Model):
 
     material = models.ForeignKey(
         Material,
-        on_delete=models.PROTECT,
+        on_delete=models.CASCADE,   # changed from PROTECT → CASCADE
         related_name='transactions'
     )
     user = models.ForeignKey(

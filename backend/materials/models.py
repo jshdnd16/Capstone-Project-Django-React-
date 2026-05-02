@@ -103,7 +103,7 @@ class Material(models.Model):
 
     sku = models.CharField(
         max_length=50,
-        unique=True,
+        unique=False,
         null=True,
         blank=True,
         help_text='Optional: product code or barcode'
