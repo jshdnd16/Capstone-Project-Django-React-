@@ -1,0 +1,117 @@
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities; */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-mitra-gold: #F5C518;
+  --color-mitra-gold-dark: #D4A017;
+  --color-mitra-brown: #2C1810;
+  --color-mitra-brown-mid: #6B3A2A;
+  --color-mitra-bg: #F8F7F4;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HIDE SCROLLBAR (keeps scroll functionality) ── */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari, Opera */
+}
+
+/* ── FORM INPUT BASE STYLE ── */
+.form-input {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #D1D5DB;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #111827;
+  background-color: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+/* ── SELECT — fix arrow overlap ── */
+select.form-input {
+  /* reserve space on the right for the native dropdown arrow */
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+select.form-input:focus {
+  outline: none;
+  border-color: #F5C518;
+  box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.15);
+}
+
+/* ── STATUS BADGES ── */
+.badge-active   { @apply bg-green-100 text-green-700 px-2.5 py-0.5 rounded-full text-xs font-semibold; }
+.badge-inactive { @apply bg-red-100 text-red-700 px-2.5 py-0.5 rounded-full text-xs font-semibold; }
+.badge-pending  { @apply bg-yellow-100 text-yellow-800 px-2.5 py-0.5 rounded-full text-xs font-semibold; }
+.badge-success  { @apply bg-green-100 text-green-700 px-2.5 py-0.5 rounded-full text-xs font-semibold; }
+
+/* Select elements need extra right padding for the dropdown arrow
+select.form-input {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.25rem 1.25rem;
+  cursor: pointer;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #F5C518;
+  box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.2);
+}
+
+.form-input:disabled {
+  background-color: #F9FAFB;
+  color: #6B7280;
+  cursor: not-allowed;
+}
+
+/* ── STATUS BADGES ── */
+.badge-active {
+  @apply bg-green-100 text-green-700 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+}
+
+.badge-inactive {
+  @apply bg-red-100 text-red-700 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+}
+
+.badge-pending {
+  @apply bg-yellow-100 text-yellow-800 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+}
+
+.badge-success {
+  @apply bg-green-100 text-green-700 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+} */
