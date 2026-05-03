@@ -1,0 +1,11 @@
+npm install axios
+npm install react-router-dom
+npm install recharts
+npm install leaflet react-leaflet
+npm install @tanstack/react-query
+npm install zustand
+npm install react-hot-toast
+npm install lucide-react
+npm install date-fns
+
+npm install -D vite-plugin-pwa # For PWA support
